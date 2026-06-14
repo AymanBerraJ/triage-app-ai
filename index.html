@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triage App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Triage App</h1>
+        <p class="subtitle">Tri automatique des messages clients</p>
+        <p class="company-mail">Messages liés à : <a id="companyMailLink" href="#"></a></p>
+        <div class="status" id="status">
+            <span class="status-dot"></span>
+            <span id="statusText">6 messages analysés et classés automatiquement</span>
+        </div>
+    </header>
+
+    <section class="add-bar">
+        <form class="add-form" id="addForm">
+            <input
+                type="text"
+                class="add-input"
+                id="messageInput"
+                placeholder="Écrivez un message client (spam, demande ou plainte)..."
+                autocomplete="off"
+            >
+            <button type="submit" class="add-btn">Envoyer</button>
+        </form>
+        <p class="add-hint">Le message sera trié et affiché automatiquement dès que vous cliquez sur Envoyer.</p>
+        <p class="save-status warn" id="saveStatus">Démarrez server.py pour enregistrer les messages dans des fichiers.</p>
+    </section>
+
+    <main class="board">
+        <section class="column spam">
+            <div class="column-header">
+                <div class="column-title">
+                    <span class="column-icon">!</span>
+                    Spam
+                </div>
+                <span class="count" id="countSpam">0</span>
+            </div>
+            <div class="messages" id="colSpam"></div>
+        </section>
+
+        <section class="column demande">
+            <div class="column-header">
+                <div class="column-title">
+                    <span class="column-icon">?</span>
+                    Demande
+                </div>
+                <span class="count" id="countDemande">0</span>
+            </div>
+            <div class="messages" id="colDemande"></div>
+        </section>
+
+        <section class="column plainte">
+            <div class="column-header">
+                <div class="column-title">
+                    <span class="column-icon">✕</span>
+                    Plainte
+                </div>
+                <span class="count" id="countPlainte">0</span>
+            </div>
+            <div class="messages" id="colPlainte"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
